@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English World | عالم الإنجليزية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+:root {
+ --primary:#6558d3;--dark:#25234a;--bg:#f7f7fc;
+ --pink:#ffe6ef;--blue:#e7edff;--green:#e3f7ed;
+ --yellow:#fff2cf;--muted:#85849c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--dark)}
+button,input,select{font-family:inherit}
+button{cursor:pointer;border:0}
+header{background:white;padding:14px 6%;display:flex;align-items:center;
+justify-content:space-between;position:sticky;top:0;z-index:5;
+box-shadow:0 3px 18px #24204a0c}
+.logo{font-size:21px;font-weight:900;color:var(--primary)}
+.logo span{color:#f49bba}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{background:transparent;padding:9px 13px;border-radius:12px;color:#555}
+nav button:hover,nav button.active{background:var(--blue);color:var(--primary)}
+.hero{margin:28px auto;padding:35px;width:90%;max-width:1150px;
+background:linear-gradient(125deg,#6558d3,#9c8de9);
+border-radius:27px;color:white;display:flex;justify-content:space-between;
+align-items:center;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(25px,4vw,42px);margin:0 0 10px}
+.hero p{color:#eeebff;line-height:2}
+.hero-icon{font-size:95px}
+.btn{padding:12px 20px;border-radius:13px;background:var(--primary);
+color:white;font-weight:700}
+.btn.white{background:white;color:var(--primary)}
+.btn:hover{opacity:.87;transform:translateY(-1px)}
+.container{max-width:1150px;width:90%;margin:auto}
+.section{margin:35px 0}
+.section h2{font-size:24px;margin-bottom:6px}
+.sub{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:white;padding:22px;border-radius:20px;
+box-shadow:0 5px 25px #29235b08;transition:.2s}
+.card:hover{transform:translateY(-4px)}
+.card-icon{font-size:35px}
+.card h3{margin:9px 0}
+.card p{color:var(--muted);line-height:1.8;font-size:14px}
+.lesson{border:1px solid #eeeef7}
+.lesson button{margin-top:10px}
+.pink{background:var(--pink)}
+.blue{background:var(--blue)}
+.green{background:var(--green)}
+.yellow{background:var(--yellow)}
+.panel{background:white;border-radius:22px;padding:25px;margin:20px 0}
+.word{font-size:38px;color:var(--primary);font-weight:900}
+.arabic{font-size:21px;color:#dc7b9e;font-weight:700}
+.meaning{color:var(--muted)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+input,select{padding:13px;border:1px solid #e6e4f2;
+border-radius:12px;outline:none;background:white}
+input:focus{border-color:var(--primary)}
+.search{width:100%;margin-bottom:17px}
+.hidden{display:none!important}
+.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:10px}
+.letter{background:#f0efff;border-radius:14px;padding:15px;text-align:center;
+font-size:26px;font-weight:900;color:var(--primary)}
+.letter small{display:block;font-size:12px;color:var(--muted)}
+.quiz-option{display:block;width:100%;padding:14px;margin:9px 0;
+background:#f3f2fb;border-radius:12px;text-align:right}
+.quiz-option:hover{background:var(--blue)}
+#feedback{font-weight:bold;margin:12px 0}
+.progress{height:9px;background:#eee;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:#6ac7a1;width:0;transition:.3s}
+.kid-card{font-size:20px;text-align:center;cursor:pointer}
+footer{text-align:center;padding:30px;background:#29264c;color:white;margin-top:55px}
+footer p{color:#c9c6e6}
+@media(max-width:650px){
+ header{flex-direction:column;gap:10px}
+ nav{justify-content:center}
+ nav button{font-size:12px;padding:7px}
+ .hero{padding:24px}
+ .hero-icon{font-size:65px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🌍 English <span>World</span></div>
+ <nav>
+  <button class="active" onclick="showPage('home',this)">الرئيسية</button>
+  <button onclick="showPage('adult',this)">تعليم الكبار</button>
+  <button onclick="showPage('kids',this)">الأطفال 🧸</button>
+  <button onclick="showPage('dictionary',this)">القاموس</button>
+  <button onclick="showPage('quiz',this)">الاختبارات 🏆</button>
+ </nav>
+</header>
+
+<main id="home" class="page">
+ <section class="hero">
+  <div>
+   <h1>مرحباً بك في عالم الإنجليزية! ✨</h1>
+   <p>رحلتك لتعلم اللغة الإنجليزية تبدأ بخطوة صغيرة.<br>
+   تعلم الكلمات والنطق والمحادثة بطريقة ممتعة.</p>
+   <button class="btn white" onclick="showPage('adult')">ابدأ التعلم الآن ←</button>
+  </div>
+  <div class="hero-icon">📚🎓</div>
+ </section>
+ <div class="container">
+  <section class="section">
+   <h2>ماذا تريد أن تتعلم اليوم؟</h2>
+   <p class="sub">اختر القسم المناسب لك</p>
+   <div class="grid">
+    <div class="card blue"><div class="card-icon">🔤</div><h3>الحروف الإنجليزية</h3><p>تعلم الحروف وطريقة نطقها.</p><button class="btn" onclick="showPage('adult')">ابدأ</button></div>
+    <div class="card pink"><div class="card-icon">🗣️</div><h3>الكلمات والمحادثة</h3><p>تعلم كلمات وجمل تستخدمها يومياً.</p><button class="btn" onclick="showPage('adult')">ابدأ</button></div>
+    <div class="card green"><div class="card-icon">🧸</div><h3>تعليم الأطفال</h3><p>تعلم الألوان والحيوانات والأرقام.</p><button class="btn" onclick="showPage('kids')">ابدأ</button></div>
+    <div class="card yellow"><div class="card-icon">🏆</div><h3>اختبر مستواك</h3><p>اختبارات بسيطة لقياس تقدمك.</p><button class="btn" onclick="showPage('quiz')">ابدأ</button></div>
+   </div>
+  </section>
+  <section class="section panel">
+   <h2>📈 تقدمك في التعلم</h2>
+   <p>الكلمات التي تعلمتها: <strong id="learned">0</strong></p>
+   <div class="progress"><div id="progressBar"></div></div>
+   <p class="sub">واصل التعلم لتحقق أهدافك!</p>
+  </section>
+ </div>
+</main>
+
+<main id="adult" class="page hidden">
+ <div class="container">
+  <section class="section">
+   <h2>📘 دروس اللغة الإنجليزية</h2>
+   <p class="sub">تعلم من الأساسيات إلى المحادثة.</p>
+   <div class="grid">
+    <div class="card blue"><h3>🔤 الحروف</h3><p>تعرف على الأبجدية الإنجليزية.</p><button class="btn" onclick="openLesson('letters')">افتح الدرس</button></div>
+    <div class="card pink"><h3>📝 الكلمات</h3><p>أهم الكلمات ومعانيها بالعربية.</p><button class="btn" onclick="openLesson('words')">افتح الدرس</button></div>
+    <div class="card green"><h3>💬 المحادثة</h3><p>عبارات تستخدمها في الحياة اليومية.</p><button class="btn" onclick="openLesson('talk')">افتح الدرس</button></div>
+    <div class="card yellow"><h3>📖 القواعد</h3><p>تعرف على قواعد اللغة الأساسية.</p><button class="btn" onclick="openLesson('grammar')">افتح الدرس</button></div>
+   </div>
+  </section>
+  <div id="lessonArea" class="panel hidden"></div>
+ </div>
+</main>
+
+<main id="kids" class="page hidden">
+ <div class="container">
+  <section class="hero" style="background:linear-gradient(120deg,#ee9dbb,#f6bd78)">
+   <div><h1>🎈 مرحباً يا بطل!</h1><p>هيا نتعلم الإنجليزية ونلعب معاً!</p></div>
+   <div class="hero-icon">🧸🌈</div>
+  </section>
+  <section class="section">
+   <h2>اختر درساً ممتعاً</h2>
+   <div class="grid">
+    <div class="card pink kid-card" onclick="kidLesson('colors')">🎨<h3>الألوان</h3></div>
+    <div class="card yellow kid-card" onclick="kidLesson('animals')">🐱<h3>الحيوانات</h3></div>
+    <div class="card blue kid-card" onclick="kidLesson('numbers')">🔢<h3>الأرقام</h3></div>
+    <div class="card green kid-card" onclick="kidLesson('fruits')">🍎<h3>الفواكه</h3></div>
+   </div>
+  </section>
+  <div id="kidArea" class="panel hidden"></div>
+ </div>
+</main>
+
+<main id="dictionary" class="page hidden">
+ <div class="container">
+  <section class="section">
+   <h2>📚 القاموس الإنجليزي العربي</h2>
+   <p class="sub">ابحث عن كلمة لتعرف معناها وطريقة نطقها.</p>
+   <input id="searchWord" class="search" placeholder="ابحث عن كلمة بالإنجليزية أو العربية..." oninput="searchDictionary()">
+   <div id="dictionaryResults" class="grid"></div>
+  </section>
+ </div>
+</main>
+
+<main id="quiz" class="page hidden">
+ <div class="container">
+  <section class="section">
+   <h2>🏆 اختبر معلوماتك</h2>
+   <p class="sub">اختر الإجابة الصحيحة واجمع النقاط.</p>
+   <div class="panel">
+    <div id="quizCount">السؤال 1</div>
+    <div class="progress"><div id="quizProgress"></div></div>
+    <h3 id="question" style="margin-top:25px">ما معنى كلمة Apple؟</h3>
+    <div id="options"></div>
+    <div id="feedback"></div>
+    <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي ←</button>
+   </div>
+  </section>
+ </div>
+</main>
+
+<footer>
+ <h3>🌍 English World</h3>
+ <p>تعلم الإنجليزية بطريقة ممتعة وسهلة ❤️</p>
+ <small>جميع الحقوق محفوظة © English World</small>
+</footer>
+
+<script>
+const words=[
+ ['Hello','مرحباً','هَلو'],['Good morning','صباح الخير','قود مورنينغ'],
+ ['Good night','تصبح على خير','قود نايت'],['Thank you','شكراً','ثانك يو'],
+ ['Please','من فضلك','بليز'],['Sorry','آسف','سوري'],
+ ['Yes','نعم','يَس'],['No','لا','نو'],
+ ['Book','كتاب','بُك'],['School','مدرسة','سكول'],
+ ['Water','ماء','ووتر'],['Food','طعام','فود'],
+ ['House','منزل','هاوس'],['Friend','صديق','فريند'],
+ ['Beautiful','جميل','بيوتيفُل'],['Happy','سعيد','هابي'],
+ ['Love','حب','لَف'],['Family','عائلة','فاميلي'],
+ ['Apple','تفاحة','آبُل'],['Cat','قطة','كات'],
+ ['Dog','كلب','دوغ'],['Teacher','معلم','تيتشر'],
+ ['Mother','أم','مَذَر'],['Father','أب','فاذَر'],
+ ['Computer','حاسوب','كمبيوتر'],['Morning','صباح','مورنينغ']
+];
+const letters=[
+ ['A','إيه'],['B','بي'],['C','سي'],['D','دي'],['E','إي'],
+ ['F','إف'],['G','جي'],['H','إيتش'],['I','آي'],['J','جاي'],
+ ['K','كاي'],['L','إل'],['M','إم'],['N','إن'],['O','أو'],
+ ['P','بي'],['Q','كيو'],['R','آر'],['S','إس'],['T','تي'],
+ ['U','يو'],['V','ڤي'],['W','دَبليو'],['X','إكس'],
+ ['Y','واي'],['Z','زِد']
+];
+let learned=0;
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function speak(text,rate=0.85){
+ if(!('speechSynthesis' in window)){alert('المتصفح لا يدعم النطق الصوتي');return}
+ speechSynthesis.cancel();
+ let u=new SpeechSynthesisUtterance(text);
+ u.lang='en-US';u.rate=rate;
+ let voices=speechSynthesis.getVoices();
+ let voice=voices.find(v=>v.lang==='en-US')||voices.find(v=>v.lang.startsWith('en'));
+ if(voice)u.voice=voice;
+ speechSynthesis.speak(u);
+}
+function wordCard(w){
+ return `<div class="card lesson">
+ <div class="word">${w[0]}</div>
+ <div class="arabic">${w[2]}</div>
+ <div class="meaning">${w[1]}</div>
+ <button class="btn" onclick="speak('${w[0].replace(/'/g,"\\'")}');markLearned()">🔊 استمع للنطق</button>
+ </div>`;
+}
+function markLearned(){
+ learned++;
+ document.getElementById('learned').textContent=learned;
+ document.getElementById('progressBar').style.width=Math.min(learned/30*100,100)+'%';
+}
+function openLesson(type){
+ let area=document.getElementById('lessonArea');
+ area.classList.remove('hidden');
+ let html='';
+ if(type==='letters'){
+ html='<h2>🔤 الأبجدية الإنجليزية</h2><p class="sub">اضغط على الحرف للاستماع إلى اسمه.</p><div class="letters">';
+ letters.forEach(l=>html+=`<button class="letter" onclick="speak('${l[0]}');markLearned()">${l[0]}<small>${l[1]}</small></button>`);
+ html+='</div>';
+ }
+ if(type==='words'){
+ html='<h2>📝 كلمات مهمة</h2><div class="grid">'+words.slice(0,16).map(wordCard).join('')+'</div>';
+ }
+ if(type==='talk'){
+ let talks=[
+ ['How are you?','كيف حالك؟','هاو آر يو؟'],
+ ['I am fine','أنا بخير','آي آم فاين'],
+ ['What is your name?','ما اسمك؟','وات إز يور نيم؟'],
+ ['My name is Ahmed','اسمي أحمد','ماي نيم إز أحمد'],
+ ['Nice to meet you','سعيد بلقائك','نايس تو ميت يو'],
+ ['Where are you from?','من أين أنت؟','وير آر يو فروم؟']
+ ];
+ html='<h2>💬 المحادثة اليومية</h2><div class="grid">'+talks.map(wordCard).join('')+'</div>';
+ }
+ if(type==='grammar'){
+ html=`<h2>📖 أساسيات القواعد</h2>
+ <div class="card blue"><h3>1. الضمائر</h3>
+ I = أنا | You = أنت | He = هو | She = هي | We = نحن | They = هم
+ </div>
+ <div class="card pink"><h3>2. فعل يكون (Verb to be)</h3>
+ I am = أنا أكون<br>He is = هو يكون<br>She is = هي تكون<br>You are = أنت تكون
+ </div>
+ <div class="card green"><h3>3. المضارع البسيط</h3>
+ I play football = أنا ألعب كرة القدم.<br>
+ She reads a book = هي تقرأ كتاباً.<br>
+ نستخدمه للتعبير عن العادات والحقائق.
+ </div>
+ <div class="card yellow"><h3>4. أدوات السؤال</h3>
+ What = ماذا | Where = أين | When = متى | Why = لماذا | Who = مَن
+ </div>`;
+ }
+ area.innerHTML=html;
+ area.scrollIntoView({behavior:'smooth'});
+}
+const kidData={
+ colors:[
+ ['🔴','Red','أحمر'],['🔵','Blue','أزرق'],['🟢','Green','أخضر'],
+ ['🟡','Yellow','أصفر'],['🟣','Purple','بنفسجي'],['🩷','Pink','وردي'],
+ ['⚫','Black','أسود'],['⚪','White','أبيض']
+ ],
+ animals:[
+ ['🐱','Cat','قطة'],['🐶','Dog','كلب'],['🦁','Lion','أسد'],
+ ['🐘','Elephant','فيل'],['🐰','Rabbit','أرنب'],['🐵','Monkey','قرد']
+ ],
+ numbers:[
+ ['1️⃣','One','واحد'],['2️⃣','Two','اثنان'],['3️⃣','Three','ثلاثة'],
+ ['4️⃣','Four','أربعة'],['5️⃣','Five','خمسة'],['6️⃣','Six','ستة'],
+ ['7️⃣','Seven','سبعة'],['8️⃣','Eight','ثمانية'],
+ ['9️⃣','Nine','تسعة'],['🔟','Ten','عشرة']
+ ],
+ fruits:[
+ ['🍎','Apple','تفاحة'],['🍌','Banana','موزة'],['🍇','Grapes','عنب'],
+ ['🍊','Orange','برتقالة'],['🍓','Strawberry','فراولة'],
+ ['🍉','Watermelon','بطيخ']
+ ]
+};
+function kidLesson(type){
+ let area=document.getElementById('kidArea');
+ area.classList.remove('hidden');
+ let data=kidData[type];
+ area.innerHTML='<h2>🌟 هيا نتعلم!</h2><p class="sub">اضغط على البطاقة لتسمع الكلمة.</p><div class="grid">'+data.map(d=>`
+ <div class="card kid-card" onclick="speak('${d[1]}',0.75);markLearned()">
+ <div style="font-size:45px">${d[0]}</div>
+ <h3>${d[1]}</h3><div class="arabic">${d[2]}</div>
+ <small>🔊 اضغط واستمع</small></div>`).join('')+'</div>';
+ area.scrollIntoView({behavior:'smooth'});
+}
+function searchDictionary(){
+ let q=document.getElementById('searchWord').value.trim().toLowerCase();
+ let result=words.filter(w=>w[0].toLowerCase().includes(q)||w[1].includes(q));
+ document.getElementById('dictionaryResults').innerHTML=
+ result.length?result.map(wordCard).join(''):
+ '<div class="card">لم نجد الكلمة. جرب البحث بكلمة أخرى.</div>';
+}
+searchDictionary();
+
+const questions=[
+ {q:'ما معنى Apple؟ 🍎',a:['تفاحة','مدرسة','قلم'],correct:0},
+ {q:'ما معنى Cat؟ 🐱',a:['كلب','قطة','أسد'],correct:1},
+ {q:'ما معنى Blue؟',a:['أحمر','أخضر','أزرق'],correct:2},
+ {q:'كيف نقول شكراً؟',a:['Hello','Thank you','Goodbye'],correct:1},
+ {q:'ما معنى Book؟',a:['كتاب','ماء','منزل'],correct:0},
+ {q:'ما معنى Dog؟',a:['قطة','كلب','حصان'],correct:1}
+];
+let qi=0,score=0,answered=false;
+function loadQuiz(){
+ let q=questions[qi];answered=false;
+ document.getElementById('quizCount').textContent=`السؤال ${qi+1} من ${questions.length} | النقاط: ${score}`;
+ document.getElementById('quizProgress').style.width=(qi/questions.length*100)+'%';
+ document.getElementById('question').textContent=q.q;
+ document.getElementById('feedback').textContent='';
+ document.getElementById('nextBtn').disabled=true;
+ document.getElementById('options').innerHTML=q.a.map((a,i)=>
+ `<button class="quiz-option" onclick="answerQuiz(${i})">${a}</button>`).join('');
+}
+function answerQuiz(i){
+ if(answered)return;answered=true;
+ let q=questions[qi];
+ if(i===q.correct){
+ score+=10;document.getElementById('feedback').textContent='🎉 أحسنت! إجابة صحيحة +10 نقاط';
+ document.getElementById('feedback').style.color='green';
+ }else{
+ document.getElementById('feedback').textContent='💪 حاول مرة أخرى في السؤال القادم. الإجابة: '+q.a[q.correct];
+ document.getElementById('feedback').style.color='#d65c79';
+ }
+ document.getElementById('nextBtn').disabled=false;
+ document.querySelectorAll('.quiz-option').forEach(b=>b.disabled=true);
+}
+function nextQuestion(){
+ qi++;
+ if(qi>=questions.length){
+ document.querySelector('.panel').innerHTML=`<h2>🏆 انتهى الاختبار!</h2>
+ <div style="font-size:55px;text-align:center">🎉🌟</div>
+ <h2 style="text-align:center">نتيجتك: ${score} من 60</h2>
+ <p style="text-align:center"> ${score>=40?'ممتاز! أنت بطل الإنجليزية!':'رائع! استمر بالتعلم وستتحسن.'}</p>
+ <button class="btn" onclick="qi=0;score=0;loadQuiz()">إعادة الاختبار</button>`;
+ }else loadQuiz();
+}
+loadQuiz();
+</script>
+</body>
+</html>
